@@ -80,9 +80,9 @@ FINGER_AXIS_2 = np.array([0.0, 0.0,  1.0])
 FINGER_TRAVEL = 0.03          # m per finger (fully open)
 
 # Inertial data (finger frame) for the CoM module
-FINGER_MASS = 0.015046        # kg each
-FINGER1_COM = np.array([0.018927,  0.006, 0.012082])
-FINGER2_COM = np.array([0.018927, -0.006, 0.012082])
+FINGER_MASS = 0.025           # kg each
+FINGER1_COM = np.array([0.012444,  0.006, 0.01067])
+FINGER2_COM = np.array([0.012444, -0.006, 0.01067])
 
 # Tool point = centre between the fingertips, expressed in Link6.
 # FINGER_LENGTH is an ESTIMATE (URDF only gives the mesh) - measure and replace.
