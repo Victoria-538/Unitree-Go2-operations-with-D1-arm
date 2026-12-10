@@ -64,8 +64,7 @@ def urdf_transform(xyz, rpy):
     return T
 
 # The URDF Link6 frame has the same origin as DH frame 6 but is rotated
-# 180 deg about x (y and z flipped). Checked numerically against the URDF
-# at several random joint configurations: the offset is constant.
+# 180 deg about x (y and z flipped).
 T_6_LINK6 = np.diag([1.0, -1.0, -1.0, 1.0])
  
 # Finger joints, expressed in the URDF Link6 frame.
@@ -113,7 +112,7 @@ def gripper_frames(T6, opening=0.0):
 # 4. FORWARD KINEMATICS
 # =============================================
 
-#input: joint angles, base frame (I for results in arm base frame, repalce for Go2 frame), DH parameters table
+#input: joint angles, base frame (I for results in arm base frame, replace for Go2 frame), DH parameters table
 def fk(q, T_base=np.eye(4), dh = D1_DH, T_tool=T_6_TOOL):
     """Return [T_base_0 ... T_base_6] for joint angles q (6,)."""
     T = [T_base]
@@ -162,14 +161,17 @@ def plot_frames(transforms, T_tool=None, fingers=(), title="Unitree D1 Modified 
     plt.show()
  
 if __name__ == "__main__":
-    q0 = np.zeros(6)
+    q0 = np.radians([0, 0, 0, 0, 0, 0]) #angles go here
     T, T_tool = fk(q0)
-    for i, Ti in enumerate(T):
-        print(f"\nT_0{i}:\n{Ti}")
+
+    #option to print all frames
+    #for i, Ti in enumerate(T):
+    #    print(f"\nT_0{i}:\n{Ti}")
+
     print(f"\nT_tool:\n{T_tool}")
     print("\nTool position (m):", T_tool[:3, 3])
  
-    F1, F2 = gripper_frames(T[6], opening=0.015)   # half open
+    F1, F2 = gripper_frames(T[6], opening=0.03)   # opening goes here
     print("\nLink7_1 origin (m):", F1[:3, 3])
     print("Link7_2 origin (m):", F2[:3, 3])
     plot_frames(T, T_tool, fingers=(F1, F2))

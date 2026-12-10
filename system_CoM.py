@@ -67,8 +67,14 @@ def system_com(q_dog, q_arm, opening = 0.0, payload_mass= 0.0, T_mount = T_MOUNT
 
 if __name__ == "__main__":
     np.set_printoptions(precision=4, suppress=True)
-    q_dog = np.tile([0.0, 0.8, -1.5], 4)             # standing pose
-    r = system_com(q_dog, np.zeros(6))
+    # ---- inputs ----
+    q_dog   = np.tile([0.0, 0.8, -1.5], 4)               # standing pose (rad)
+    q_arm   = np.radians([0, -45, 45, 0, 30, 0])         # D1 joint angles (deg -> rad)
+    opening = 0.015                                      # gripper travel per finger (m), 0..0.03
+    payload = 0.0                                        # mass held in gripper (kg)
+    # --------------------------------
+    
+    r = system_com(q_dog, q_arm, opening=opening, payload_mass=payload)
     print("system mass", round(r.mass, 3), "kg")
     print("system CoM (body frame):", r.com)
     print("dog-only CoM:           ", r.dog_com)
